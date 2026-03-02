@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 50px auto;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Contact Form</h1>
+    <form>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="4"></textarea>
+
+      <label for="country">Country:</label>
+      <select id="country" name="country">
+        <option value="">Select a country</option>
+        <option value="usa">USA</option>
+        <option value="uk">UK</option>
+        <option value="canada">Canada</option>
+        <optgroup label="Other Countries">
+          <option value="australia">Australia</option>
+          <option value="germany">Germany</option>
+        </optgroup>
+      </select>
+
+      <button type="submit">Submit</button>
+      <button type="reset">Clear</button>
+    </form>
+    <script>
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+      document.addEventListener("keydown", function (e) {
+        // F12
+        if (e.key === "F12") {
+          e.preventDefault();
+        }
+
+        // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C
+        if (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key)) {
+          e.preventDefault();
+        }
+
+        // Ctrl+U (view source)
+        if (e.ctrlKey && e.key === "u") {
+          e.preventDefault();
+        }
+      });
+      setInterval(function () {
+        if (
+          window.outerWidth - window.innerWidth > 150 ||
+          window.outerHeight - window.innerHeight > 150
+        ) {
+          document.body.innerHTML = "DevTools detected!";
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
